@@ -74,6 +74,8 @@ const CITIES = [
   { name: 'Чита', lat: 52.0340, lng: 113.4994 },
 ];
 
+const MOSCOW = { lat: 55.7558, lng: 37.6173 };
+
 function getCityCoords(cityName) {
   const c = CITIES.find(x => x.name === cityName);
   return c ? { lat: c.lat, lng: c.lng } : { lat: 55.7558, lng: 37.6173 };
