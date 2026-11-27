@@ -20,7 +20,6 @@ function mulberry32(a) {
 const pick = (rnd, arr) => arr[Math.floor(rnd() * arr.length)];
 const randInt = (rnd, a, b) => a + Math.floor(rnd() * (b - a + 1));
 
-/* ========== ГОРОДА РФ (выборка ~50 крупнейших с координатами) ========== */
 const CITIES = [
   { name: 'Москва', lat: 55.7558, lng: 37.6173 },
   { name: 'Санкт-Петербург', lat: 59.9343, lng: 30.3351 },
@@ -42,46 +41,15 @@ const CITIES = [
   { name: 'Тюмень', lat: 57.1522, lng: 65.5272 },
   { name: 'Тольятти', lat: 53.5303, lng: 49.3461 },
   { name: 'Ижевск', lat: 56.8527, lng: 53.2115 },
-  { name: 'Барнаул', lat: 53.3548, lng: 83.7698 },
-  { name: 'Ульяновск', lat: 54.3142, lng: 48.4031 },
-  { name: 'Иркутск', lat: 52.2871, lng: 104.3050 },
-  { name: 'Хабаровск', lat: 48.4827, lng: 135.0838 },
-  { name: 'Ярославль', lat: 57.6261, lng: 39.8845 },
-  { name: 'Владивосток', lat: 43.1155, lng: 131.8855 },
-  { name: 'Махачкала', lat: 42.9764, lng: 47.5024 },
-  { name: 'Томск', lat: 56.4977, lng: 84.9744 },
-  { name: 'Оренбург', lat: 51.7682, lng: 55.0969 },
-  { name: 'Кемерово', lat: 55.3547, lng: 86.0873 },
-  { name: 'Новокузнецк', lat: 53.7557, lng: 87.1099 },
-  { name: 'Рязань', lat: 54.6269, lng: 39.6916 },
-  { name: 'Астрахань', lat: 46.3497, lng: 48.0408 },
-  { name: 'Пенза', lat: 53.2007, lng: 45.0046 },
-  { name: 'Липецк', lat: 52.6031, lng: 39.5708 },
-  { name: 'Киров', lat: 58.6035, lng: 49.6680 },
-  { name: 'Чебоксары', lat: 56.1439, lng: 47.2489 },
-  { name: 'Тула', lat: 54.1961, lng: 37.6182 },
-  { name: 'Калининград', lat: 54.7104, lng: 20.4522 },
-  { name: 'Брянск', lat: 53.2434, lng: 34.3639 },
-  { name: 'Курск', lat: 51.7304, lng: 36.1926 },
-  { name: 'Иваново', lat: 57.0004, lng: 40.9739 },
-  { name: 'Магнитогорск', lat: 53.4186, lng: 59.0472 },
-  { name: 'Тверь', lat: 56.8587, lng: 35.9176 },
-  { name: 'Ставрополь', lat: 45.0428, lng: 41.9734 },
-  { name: 'Сочи', lat: 43.5855, lng: 39.7231 },
-  { name: 'Белгород', lat: 50.5977, lng: 36.5858 },
-  { name: 'Сургут', lat: 61.2540, lng: 73.3962 },
-  { name: 'Владимир', lat: 56.1290, lng: 40.4070 },
-  { name: 'Чита', lat: 52.0340, lng: 113.4994 },
 ];
 
 const MOSCOW = { lat: 55.7558, lng: 37.6173 };
 
 function getCityCoords(cityName) {
   const c = CITIES.find(x => x.name === cityName);
-  return c ? { lat: c.lat, lng: c.lng } : { lat: 55.7558, lng: 37.6173 };
+  return c ? { lat: c.lat, lng: c.lng } : MOSCOW;
 }
 
-/* Детерминированный геокодер в пределах города */
 function geocode(address, cityName) {
   const base = getCityCoords(cityName);
   const s = String(address || '').trim().toLowerCase();
@@ -96,7 +64,6 @@ function geocode(address, cityName) {
   };
 }
 
-/* ========== GEO ========== */
 function haversine(a, b) {
   const R = 6371000, toRad = d => d * Math.PI / 180;
   const dLat = toRad(b.lat - a.lat), dLon = toRad(b.lng - a.lng);
@@ -158,7 +125,6 @@ function icon(name, cls = '') {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="${cls}" aria-hidden="true">${ICONS[name] || ''}</svg>`;
 }
 
-/* Прокрутка-анимация: элементы с data-scrub плавно появляются */
 function initScrollScrub() {
   const els = $$('[data-scrub]');
   if (!els.length) return;
